@@ -30,7 +30,7 @@ Issues = "https://github.com/0xHayd3n/checkgate/issues"
 
 [tool.setuptools]
 py-modules = [
-    "agent_host", "benchmark", "broad_benchmark", "checkgate", "configure",
+    "agent_host", "benchmark", "broad_benchmark", "checkgate", "claude_hook", "configure",
     "demo", "entrypoint", "hermes_hook", "integration_demo", "mcp_server",
     "optimization_benchmark", "providers", "service", "task_catalog",
 ]

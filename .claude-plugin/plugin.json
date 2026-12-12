@@ -1,0 +1,20 @@
+{
+  "name": "checkgate",
+  "version": "0.2.0",
+  "description": "Local verification caching and Stop-hook completion gate for coding agents. Blocks premature completion when checkgate.json has pending or stale checks.",
+  "homepage": "https://github.com/0xHayd3n/checkgate",
+  "license": "MIT",
+  "hooks": {
+    "Stop": [
+      {
+        "command": "checkgate claude-stop"
+      }
+    ]
+  },
+  "mcpServers": {
+    "checkgate": {
+      "command": "checkgate-mcp",
+      "args": []
+    }
+  }
+}

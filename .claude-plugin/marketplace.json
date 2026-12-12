@@ -1,0 +1,17 @@
+{
+  "name": "checkgate-plugins",
+  "version": "0.2.0",
+  "description": "Claude Code Stop-hook completion gate and MCP server for Checkgate.",
+  "repository": "https://github.com/0xHayd3n/checkgate",
+  "owner": {
+    "name": "Hayden Seymour",
+    "email": "contact@haydenseymour.com"
+  },
+  "plugins": [
+    {
+      "name": "checkgate",
+      "source": "./",
+      "description": "Drop-in Stop hook + MCP tools that prevent coding agents from claiming 'done' until declared checks pass for current file hashes."
+    }
+  ]
+}

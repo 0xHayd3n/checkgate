@@ -118,6 +118,8 @@ def main(argv=None):
     hook = commands.add_parser("hook", help="Run the explicitly task-bound Hermes shell-hook adapter")
     _project_options(hook)
     hook.add_argument("--task-id", required=True)
+    claude_stop = commands.add_parser("claude-stop", help="Run the Claude Code Stop-hook completion gate (reads hook JSON from stdin)")
+    _project_options(claude_stop)
     demo = commands.add_parser("demo", help="Run the scripted experiment without model calls")
     demo.add_argument("--output", default="results/demo")
     args = parser.parse_args(argv)
@@ -139,6 +141,12 @@ def main(argv=None):
             from hermes_hook import handle
             from service import Service
             result = handle(json.load(sys.stdin), Service(args.root, args.evidence_dir), args.task_id)
+        elif args.operation == "claude-stop":
+            from claude_hook import run_cli
+            explicit_root = getattr(args, "root", None)
+            if explicit_root == ".":
+                explicit_root = None
+            return run_cli(root=explicit_root, evidence_dir=args.evidence_dir)
         elif args.operation == "demo":
             from demo import exercise
             result = exercise(args.output)

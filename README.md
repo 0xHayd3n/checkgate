@@ -72,6 +72,16 @@ See [Hermes instructions, templates, and the DS Bot checklist](docs/integrations
 
 **MCP enables check reuse. Source preloading and immediate completion control require integration with the app's agent loop.** Adding this MCP server alone does not reproduce the measured model-token savings in another agent.
 
+## Claude Code Plugin (Drop-in Stop Hook + MCP)
+
+Checkgate ships a native Claude Code plugin manifest (`.claude-plugin/`) combining the `checkgate-mcp` server with a **`Stop` hook** (`checkgate claude-stop`). Whenever `checkgate.json` exists in your repo, Claude Code is automatically blocked from finishing until all required checks have fresh passing evidence for the current file hashes (and silently passes through on repos without `checkgate.json`):
+
+```text
+/plugin marketplace add 0xHayd3n/checkgate
+```
+
+Install the `checkgate` plugin (with `checkgate` on your `PATH` via `pipx install git+https://github.com/0xHayd3n/checkgate.git`).
+
 ## Define your own task
 
 Create `checkgate.json` at the root of the project. Commands are argument arrays and use no shell. `{python}` selects the interpreter running Checkgate.
